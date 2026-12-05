@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import CloseIcon from "@mui/icons-material/Close";
@@ -60,13 +60,15 @@ export default function CartPage() {
     addresses.find((a) => a.defaultAddress)?.id ??
     null;
 
+  // Recomputed when the cart total changes, since the score depends on this order's value
   const { data: codAllowed = true } = useQuery({
-    queryKey: ["cod-allowed", cart.store?.id],
+    queryKey: ["cod-allowed", cart.store?.id, cart.total],
     queryFn: () =>
       api<boolean>(
-        `/api/customer/orders/cod-allowed?storeId=${cart.store!.id}`,
+        `/api/customer/orders/cod-allowed?storeId=${cart.store!.id}&total=${cart.total}`,
       ),
-    enabled: !!cart.store,
+    enabled: !!cart.store && cart.items.length > 0,
+    placeholderData: keepPreviousData,
   });
 
   // Switch to card automatically when COD is locked
@@ -247,9 +249,9 @@ export default function CartPage() {
 
               {!codAllowed && (
                 <p className="rounded-md bg-warn-bg px-3 py-2 text-xs text-warn-text">
-                  Cash on delivery isn&apos;t available from this store for your
-                  account. Pay by card to place the order. Prepaid orders also
-                  raise your score.
+                  Cash on delivery isn&apos;t available from this store for this
+                  order. Pay by card to place it. Prepaid orders also raise your
+                  score.
                 </p>
               )}
 
