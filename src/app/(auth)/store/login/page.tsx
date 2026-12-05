@@ -124,9 +124,14 @@ export default function StoreLoginPage() {
           </div>
 
           <div className="flex flex-col gap-1.25">
-            <label htmlFor="password" className={fieldLabel}>
-              Password
-            </label>
+            <div className="flex items-center justify-between">
+              <label htmlFor="password" className={fieldLabel}>
+                Password
+              </label>
+              <Link href="/forgot-password" className="text-xs text-accent">
+                Forgot password?
+              </Link>
+            </div>
             <input
               id="password"
               type="password"
