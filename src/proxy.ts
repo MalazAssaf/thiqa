@@ -27,7 +27,7 @@ export function proxy(req: NextRequest) {
 
   // Customer pages need a customer
   if (pathname.startsWith("/customer") && role !== "CUSTOMER") {
-    return redirect(role === "STORE" ? "/store" : "/login");
+    return redirect(role === "STORE" ? "/store/orders" : "/login");
   }
 
   // Store pages (except login/signup) need a store
@@ -38,7 +38,12 @@ export function proxy(req: NextRequest) {
   // Already logged in: skip the auth pages
   if (isCustomerAuth && role === "CUSTOMER")
     return redirect("/customer/stores");
-  if (isStoreAuth && role === "STORE") return redirect("/store");
+  if (isStoreAuth && role === "STORE") return redirect("/store/orders");
+
+  // /store has no page of its own
+  if (pathname === "/store") {
+    return redirect(role === "STORE" ? "/store/orders" : "/store/login");
+  }
 
   return NextResponse.next();
 }
