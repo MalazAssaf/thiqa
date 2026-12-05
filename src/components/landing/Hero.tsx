@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const stats = [
-  { value: "31%", label: "of cash orders come back refused" },
-  { value: "14 days", label: "capital tied up in every refusal" },
+  { value: "32%", label: "of cash orders fail (refused or cancelled)" },
+  { value: "6×", label: "more refusals on cash than on prepaid orders" },
   { value: "Nothing", label: "a store knows before it ships today" },
 ];
 
@@ -29,13 +29,13 @@ function Hero() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
-              href="/customers"
+              href="/customer/stores"
               className="flex h-12 items-center justify-center rounded-lg bg-accent-2 px-6 text-body font-medium text-[#06231f] hover:bg-[#29a35f]"
             >
               Start shopping
             </Link>
             <Link
-              href="/stores"
+              href="/store/orders"
               className="flex h-12 items-center justify-center rounded-lg border border-accent-600 px-6 text-body font-medium text-accent-900 hover:bg-white/5"
             >
               I run a store
