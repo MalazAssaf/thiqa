@@ -17,6 +17,18 @@ export async function api<T>(
 
   const json = await res.json().catch(() => null);
 
+  if (res.status === 401 && typeof window !== "undefined") {
+    const p = window.location.pathname;
+    const onAuthPage =
+      p === "/login" ||
+      p.startsWith("/signup") ||
+      p.startsWith("/store/login") ||
+      p.startsWith("/store/signup");
+    if (!onAuthPage) {
+      window.location.href = p.startsWith("/store") ? "/store/login" : "/login";
+    }
+  }
+
   if (!res.ok || json?.status === "error") {
     throw new Error(json?.errors?.[0]?.message ?? "Something went wrong.");
   }
