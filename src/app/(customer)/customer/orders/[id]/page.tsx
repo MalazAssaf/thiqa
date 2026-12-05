@@ -75,9 +75,10 @@ function buildStages(o: Order): Stage[] {
 
     if (i === 3 && o.status === "DELIVERED")
       return {
-        title: "Received",
+        title: o.delayed ? "Received late" : "Received",
         sub: `Closed ${fmt(o.closedAt)}`,
         state: "done",
+        warn: o.delayed,
       };
     if (i === 3 && o.status === "REFUSED")
       return {
@@ -91,8 +92,13 @@ function buildStages(o: Order): Stage[] {
     if (i < r)
       return {
         title,
-        sub: autoAccepted ? "Accepted automatically · prepaid" : "Done",
+        sub: autoAccepted
+          ? "Accepted automatically · prepaid"
+          : i === 2 && o.delayed
+            ? "Delayed"
+            : "Done",
         state: "done",
+        warn: i === 2 && o.delayed,
       };
 
     if (i === r) {
@@ -118,7 +124,9 @@ function buildStages(o: Order): Stage[] {
 function scoreImpact(o: Order): string {
   switch (o.status) {
     case "DELIVERED":
-      return "Received. This order raises your commitment score.";
+      return o.delayed
+        ? "Delivered late. A delayed delivery lowers your commitment score a little."
+        : "Received. This order raises your commitment score.";
     case "REFUSED":
       return "Recorded as refused at the door, which lowers your commitment score the most.";
     case "CANCELLED":
