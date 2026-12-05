@@ -7,7 +7,7 @@ export default function CustomerLayout({
 }) {
   return (
     <>
-      <CustomerNav cartCount={2} />
+      <CustomerNav />
       {children}
     </>
   );
