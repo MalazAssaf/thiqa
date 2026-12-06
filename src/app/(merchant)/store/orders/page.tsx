@@ -319,7 +319,7 @@ function OrderDetail({
 /* ---------- page ---------- */
 
 const cols =
-  "grid grid-cols-[110px_minmax(0,1fr)_110px_70px_150px_130px] items-center gap-x-3";
+  "grid grid-cols-[110px_minmax(0,1fr)_110px_70px_150px_130px_120px] items-center gap-x-3";
 
 export default function IncomingOrdersPage() {
   const queryClient = useQueryClient();
@@ -494,6 +494,7 @@ export default function IncomingOrdersPage() {
                       <span>Pay</span>
                       <span>Score</span>
                       <span>Status</span>
+                      <span>City</span>
                     </div>
                     {shown.map((o) => {
                       const s = statusTag(o);
@@ -524,6 +525,10 @@ export default function IncomingOrdersPage() {
                           <Score o={o} />
                           <span>
                             <Tag label={s.label} cls={s.cls} />
+                          </span>
+
+                          <span className="truncate text-body text-text">
+                            {cityLabel(o.deliveryCity) || "—"}
                           </span>
                         </button>
                       );
