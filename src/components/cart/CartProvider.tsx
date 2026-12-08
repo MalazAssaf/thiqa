@@ -50,20 +50,24 @@ export function useCart() {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartState>(empty);
+  const [loaded, setLoaded] = useState(false);
 
-  // Load once on the client, then save on every change
+  // Load once on the client
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) setCart(JSON.parse(saved));
     } catch {}
+    setLoaded(true);
   }, []);
 
+  // Save on every change, but only after the saved cart was loaded
   useEffect(() => {
+    if (!loaded) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
     } catch {}
-  }, [cart]);
+  }, [cart, loaded]);
 
   function add(
     store: CartStore,
